@@ -72,7 +72,7 @@ setup(
     author_email="kmdalton@g.harvard.edu, greisman@g.harvard.edu",
     url="https://rs-station.github.io/reciprocalspaceship/",
     project_urls=PROJECT_URLS,
-    python_requires=">=3.9",
+    python_requires=">=3.10",
     install_requires=[
         "gemmi>=0.7.0, <=0.7.5",
         "pandas>=2.2.2, <=2.3.3",
@@ -87,7 +87,7 @@ setup(
     tests_require=tests_require,
     extras_require={
         "dev": tests_require,
-        "doc" : docs_require + examples_require,
+        "doc": docs_require + examples_require,
         "examples": examples_require,
     },
     entry_points={
