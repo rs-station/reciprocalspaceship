@@ -33,11 +33,20 @@ def add_rfree(dataset, fraction=0.05, ccp4_convention=False, inplace=False, seed
     result : rs.DataSet
 
     """
+    if not (0.0 <= fraction <= 1.0):
+        raise ValueError(f"fraction must be between 0 and 1, got {fraction}")
+
     if not inplace:
         dataset = dataset.copy()
 
     rng = np.random.default_rng(seed)
-    test_set = rng.random(len(dataset)) <= fraction
+    n = len(dataset)
+    n_free = int(np.round(fraction * n))
+    test_set = np.zeros(n, dtype=bool)
+    if n_free == n:
+        test_set[:] = True
+    elif n_free > 0:
+        test_set[rng.choice(n, size=n_free, replace=False)] = True
 
     if not ccp4_convention:
         rfree_key = "R-free-flags"
