@@ -1,4 +1,5 @@
 import logging
+import os
 import sys
 
 import msgpack
@@ -228,8 +229,8 @@ def read_dials_stills(
 
     Parameters
     ----------
-    fnames : list or tuple or string
-        A list or tuple of filenames (strings) or a single filename.
+    fnames : str, os.PathLike[str], list, or tuple
+        A single path or a list or tuple of paths.
     unitcell : gemmi.UnitCell or similar (optional)
         The unit cell assigned to the returned dataset.
     spacegroup : gemmi.SpaceGroup or similar (optional)
@@ -257,7 +258,7 @@ def read_dials_stills(
         will downcast them to 32-bit. Use ds.infer_mtz_dtypes() to convert to native rs dtypes if required.
     """
     _set_logger(verbose)
-    if isinstance(fnames, str):
+    if isinstance(fnames, (str, os.PathLike)):
         fnames = [fnames]
 
     if parallel_backend not in ["joblib", "mpi", None]:

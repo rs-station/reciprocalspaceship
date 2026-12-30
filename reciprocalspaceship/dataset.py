@@ -676,8 +676,8 @@ class DataSet(pd.DataFrame):
 
         Parameters
         ----------
-        mtzfile : str or file
-            name of an mtz file or a file object
+        mtzfile : str or os.PathLike[str]
+            Path to an MTZ file
         skip_problem_mtztypes : bool
             Whether to skip columns in DataSet that do not have specified
             MTZ datatypes

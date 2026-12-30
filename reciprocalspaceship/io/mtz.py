@@ -1,3 +1,4 @@
+import os
 import warnings
 
 import gemmi
@@ -199,14 +200,14 @@ def read_mtz(mtzfile):
 
     Parameters
     ----------
-    mtzfile : str or file
-        name of an mtz file or a file object
+    mtzfile : str or os.PathLike[str]
+        Path to an MTZ file
 
     Returns
     -------
     DataSet
     """
-    gemmi_mtz = gemmi.read_mtz_file(mtzfile)
+    gemmi_mtz = gemmi.read_mtz_file(os.fspath(mtzfile))
     return from_gemmi(gemmi_mtz)
 
 
@@ -232,8 +233,8 @@ def write_mtz(
     ----------
     dataset : DataSet
         DataSet object to be written to MTZ file
-    mtzfile : str or file
-        name of an mtz file or a file object
+    mtzfile : str or os.PathLike[str]
+        Path to an MTZ file
     skip_problem_mtztypes : bool
         Whether to skip columns in DataSet that do not have specified
         MTZ datatypes
@@ -247,7 +248,7 @@ def write_mtz(
     mtz = to_gemmi(
         dataset, skip_problem_mtztypes, project_name, crystal_name, dataset_name
     )
-    mtz.write_to_file(mtzfile)
+    mtz.write_to_file(os.fspath(mtzfile))
     return
 
 
@@ -262,14 +263,14 @@ def read_cif(ciffile):
 
     Parameters
     ----------
-    ciffile : str or file
-        name of a CIF reflection file or a file object
+    ciffile : str or os.PathLike[str]
+        Path to a CIF reflection file
 
     Returns
     -------
     DataSet
     """
-    gemmi_cif = gemmi.cif.read(ciffile)
+    gemmi_cif = gemmi.cif.read(os.fspath(ciffile))
     rblocks = gemmi.as_refln_blocks(gemmi_cif)
     rblock = rblocks[0]
     gemmi_cif = gemmi.CifToMtz().convert_block_to_mtz(rblock)
