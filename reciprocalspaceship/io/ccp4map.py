@@ -1,3 +1,5 @@
+import os
+
 import gemmi
 import numpy as np
 
@@ -10,7 +12,7 @@ def write_ccp4_map(realmap, mapfile, cell, spacegroup):
     ----------
     realmap : np.ndarray
         3D NumPy array of real-space, voxelized electron density
-    mapfile :  str
+    mapfile : str or os.PathLike[str]
         Filename to which map will be written
     cell : gemmi.UnitCell
         Unit cell parameters to use in map file
@@ -31,6 +33,6 @@ def write_ccp4_map(realmap, mapfile, cell, spacegroup):
     ccp4 = gemmi.Ccp4Map()
     ccp4.grid = grid
     ccp4.update_ccp4_header(2, True)
-    ccp4.write_ccp4_map(mapfile)
+    ccp4.write_ccp4_map(os.fspath(mapfile))
 
     return

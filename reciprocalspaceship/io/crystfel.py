@@ -1,4 +1,5 @@
 import mmap
+import os
 import re
 from typing import Union
 
@@ -428,7 +429,7 @@ class StreamLoader(object):
 
 
 def read_crystfel(
-    streamfile: str,
+    streamfile: str | os.PathLike[str],
     spacegroup=None,
     encoding="utf-8",
     columns=None,
@@ -444,8 +445,8 @@ def read_crystfel(
 
     Parameters
     ----------
-    streamfile : str
-        name of a .stream file
+    streamfile : str or os.PathLike[str]
+        Path to a .stream file
     spacegroup : gemmi.SpaceGroup or int or string (optional)
         optionally set the spacegroup of the returned DataSet.
     encoding : str
@@ -475,6 +476,7 @@ def read_crystfel(
         - angular_ewald_offset: the distance in polar coordinates (degrees) between the observed reflection and the ewald sphere
         - XDET, YDET: Internal detector panel coordinates
     """
+    streamfile = os.fspath(streamfile)
     if not streamfile.endswith(".stream"):
         raise ValueError("Stream file should end with .stream")
 

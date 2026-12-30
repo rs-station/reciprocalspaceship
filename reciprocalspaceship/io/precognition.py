@@ -1,3 +1,4 @@
+import os
 import warnings
 
 import gemmi
@@ -14,17 +15,19 @@ def read_precognition(hklfile, spacegroup=None, cell=None, logfile=None):
 
     Parameters
     ----------
-    hklfile : str or file
-        name of an hkl, si, or ii file or a file object
+    hklfile : str or os.PathLike[str]
+        Path to an hkl, si, or ii file
     spacegroup : str or int
         If int, this should specify the space group number. If str,
         this should be a space group symbol
     cell : tuple or list of floats
         Unit cell parameters
-    logfile : str or file
-        name of a log file to parse to get cell parameters and spacegroup. Only
+    logfile : str or os.PathLike[str]
+        Path to a log file to parse to get cell parameters and spacegroup. Only
         used when spacegroup and/or cell are not explicitly provided.
     """
+    hklfile = os.fspath(hklfile)
+
     # Read data from HKL file
     if hklfile.endswith(".hkl"):
         usecols = [0, 1, 2, 3, 4, 5, 6]
